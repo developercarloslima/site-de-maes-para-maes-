@@ -2,7 +2,7 @@
  * Colo de Mãe — Meta Pixel and Cakto attribution
  *
  * The landing page owns PageView + ViewContent only.
- * PageView on first load unless previously opted out; ViewContent with consent.
+ * PageView and ViewContent on page load unless previously opted out.
  * Cakto owns InitiateCheckout (checkout opened) and Purchase (payment approved).
  * Do not emit Purchase or InitiateCheckout from this page: they would duplicate
  * the checkout's native events and harm the funnel data.
@@ -95,8 +95,8 @@
   window.coloRefreshCheckoutLinks=decorateCheckoutLinks;
   decorateCheckoutLinks();
 
-  // PageView counts on page load for first-time visitors, except those who
-  // explicitly declined marketing tracking in a previous visit.
+  // PageView counts on page load unless the visitor previously declined
+  // Meta tracking. A first-visit choice can be made after the initial event.
   function startPixel(){
     if(started||consentState==='rejected')return;
     started=true;
@@ -112,9 +112,10 @@
     window.fbq('track','PageView');
   }
 
-  // ViewContent fires only on opt-in, at most once per page load.
-  function trackOfferWithConsent(){
-    if(contentTracked||consentState!=='accepted')return;
+  // ViewContent follows PageView's page-load flow, once per load.
+  // Respect any stored rejection of Meta tracking.
+  function trackOfferOnce(){
+    if(contentTracked||consentState==='rejected')return;
     startPixel();
     if(!window.fbq)return;
     contentTracked=true;
@@ -131,7 +132,7 @@
     if(banner)banner.hidden=true;
     if(started&&window.fbq)window.fbq('consent','grant');
     startPixel();
-    trackOfferWithConsent();
+    trackOfferOnce();
     decorateCheckoutLinks();
   }
   function reject(){
@@ -146,7 +147,9 @@
     if(banner)banner.hidden=false;
     banner?.scrollIntoView({block:'nearest',behavior:'smooth'});
   });
-  if(consentState!=='rejected')startPixel();
-  if(consentState==='accepted')trackOfferWithConsent();
-  else if(consentState===null&&banner)banner.hidden=false;
+  if(consentState!=='rejected'){
+    startPixel();
+    trackOfferOnce();
+  }
+  if(consentState===null&&banner)banner.hidden=false;
 })();

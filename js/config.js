@@ -2,7 +2,7 @@
  * COLO DE MÃE — CONFIGURAÇÕES
  * 1. Checkout da Cakto apenas nos 2 botões finais (oferta e encerramento).
  * 2. O site adicionará os parâmetros UTM e sck automaticamente aos links de pagamento.
- * 3. Pixel 1003548796152535: PageView na primeira visita, ViewContent com consentimento.
+ * 3. Pixel 1003548796152535: PageView e ViewContent no carregamento inicial.
  *    Quem já recusou não recebe Pixel nas visitas seguintes.
  */
 window.COLO_CONFIG = Object.freeze({

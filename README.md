@@ -9,7 +9,7 @@
 6. O checkout, preço e Pixel da Meta estão em `js/config.js`.
 
 ## Rastreamento
-- Pixel da Meta: `1003548796152535` — `PageView` na primeira visita (respeitando recusa anterior) e `ViewContent` após consentimento de marketing. `InitiateCheckout` e `Purchase` são de responsabilidade da Cakto.
+- Pixel da Meta: `1003548796152535` — `PageView` e `ViewContent` ao carregar a página (respeitando recusa anterior). O visitante pode optar por impedir futuras medições; somente após aceite identificadores de marketing são encaminhados ao checkout. `InitiateCheckout` e `Purchase` são de responsabilidade da Cakto.
 - Preserva parâmetros UTM, `fbclid`, outros parâmetros recebidos e compõe `sck` para os botões do checkout.
 - A confirmação de `Purchase` precisa ser configurada/validada no checkout da Cakto.
 
