@@ -2,6 +2,7 @@
  * Colo de Mãe — Meta Pixel and Cakto attribution
  *
  * The landing page owns PageView + ViewContent only.
+ * PageView on first load unless previously opted out; ViewContent with consent.
  * Cakto owns InitiateCheckout (checkout opened) and Purchase (payment approved).
  * Do not emit Purchase or InitiateCheckout from this page: they would duplicate
  * the checkout's native events and harm the funnel data.
@@ -18,6 +19,7 @@
   const banner=document.getElementById('cookie-banner');
   const urlParams=new URLSearchParams(window.location.search);
   let started=false;
+  let contentTracked=false;
 
   const getConsent=()=>{try{return localStorage.getItem(consentKey)}catch{return null}};
   let consentState=getConsent();
@@ -93,8 +95,10 @@
   window.coloRefreshCheckoutLinks=decorateCheckoutLinks;
   decorateCheckoutLinks();
 
+  // PageView counts on page load for first-time visitors, except those who
+  // explicitly declined marketing tracking in a previous visit.
   function startPixel(){
-    if(started)return;
+    if(started||consentState==='rejected')return;
     started=true;
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -106,6 +110,14 @@
     'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init',config.pixelId||'1722078432606863');
     window.fbq('track','PageView');
+  }
+
+  // ViewContent fires only on opt-in, at most once per page load.
+  function trackOfferWithConsent(){
+    if(contentTracked||consentState!=='accepted')return;
+    startPixel();
+    if(!window.fbq)return;
+    contentTracked=true;
     window.fbq('track','ViewContent',{
       content_name:config.productName||'Colo de Mãe + 3 Bônus',
       content_type:'product',
@@ -114,14 +126,27 @@
     });
   }
 
-  function accept(){setConsent('accepted');if(banner)banner.hidden=true;if(started&&window.fbq)window.fbq('consent','grant');startPixel();decorateCheckoutLinks();}
-  function reject(){setConsent('rejected');if(banner)banner.hidden=true;if(started&&window.fbq)window.fbq('consent','revoke');decorateCheckoutLinks();}
+  function accept(){
+    setConsent('accepted');
+    if(banner)banner.hidden=true;
+    if(started&&window.fbq)window.fbq('consent','grant');
+    startPixel();
+    trackOfferWithConsent();
+    decorateCheckoutLinks();
+  }
+  function reject(){
+    setConsent('rejected');
+    if(banner)banner.hidden=true;
+    if(started&&window.fbq)window.fbq('consent','revoke');
+    decorateCheckoutLinks();
+  }
   document.getElementById('cookie-accept')?.addEventListener('click',accept);
   document.getElementById('cookie-reject')?.addEventListener('click',reject);
   document.getElementById('cookie-settings')?.addEventListener('click',()=>{
     if(banner)banner.hidden=false;
     banner?.scrollIntoView({block:'nearest',behavior:'smooth'});
   });
-  if(consentState==='accepted')startPixel();
+  if(consentState!=='rejected')startPixel();
+  if(consentState==='accepted')trackOfferWithConsent();
   else if(consentState===null&&banner)banner.hidden=false;
 })();
