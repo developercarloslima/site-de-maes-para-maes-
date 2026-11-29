@@ -8,7 +8,7 @@
  * the checkout's native events and harm the funnel data.
  *
  * UTM and sck are carried to Cakto without requiring marketing cookies.
- * Only after consent, real fbclid and existing _fbp/_fbc may be forwarded.
+ * Only after consent, real fbclid, existing _fbp and valid fbc may be forwarded.
  * Whether Cakto uses these optional query parameters is not yet verified.
  * No Meta access tokens or personal customer data are stored in this script.
  */
@@ -18,6 +18,7 @@
   const consentKey='colo-de-mae-marketing-consent-v1';
   const banner=document.getElementById('cookie-banner');
   const urlParams=new URLSearchParams(window.location.search);
+  const clickObservedAt=Date.now();
   let started=false;
   let contentTracked=false;
 
@@ -55,13 +56,20 @@
     if(consentState!=='accepted')return {};
     const ids={};
     const fbp=getCookie('_fbp');
-    if(/^fb\.1\.\d{10,13}\.[A-Za-z0-9._-]+$/.test(fbp))ids.fbp=fbp;
+    if(/^fb\.[0-9]+\.\d{13}\.[A-Za-z0-9._-]+$/.test(fbp))ids.fbp=fbp;
 
     const storedFbc=getCookie('_fbc');
-    if(/^fb\.1\.\d{10,13}\.[A-Za-z0-9._-]+$/.test(storedFbc))ids.fbc=storedFbc;
-    // Only forward a real click identifier. Never synthesize fbc/fbp values.
+    const validStored=/^fb\.[0-9]+\.\d{13}\.[A-Za-z0-9_-]{10,500}$/.test(storedFbc);
+    // Prefer the actual current click; format fbc when the matching cookie is absent.
     const clickId=urlParams.get('fbclid')||'';
-    if(/^[A-Za-z0-9_-]{10,500}$/.test(clickId))ids.fbclid=clickId;
+    if(/^[A-Za-z0-9_-]{10,500}$/.test(clickId)){
+      ids.fbclid=clickId;
+      ids.fbc=validStored&&storedFbc.slice(storedFbc.lastIndexOf('.')+1)===clickId
+        ?storedFbc
+        :'fb.1.'+clickObservedAt+'.'+clickId;
+    }else if(validStored){
+      ids.fbc=storedFbc;
+    }
     return ids;
   }
 
