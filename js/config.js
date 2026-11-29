@@ -8,6 +8,7 @@
 window.COLO_CONFIG = Object.freeze({
   checkoutUrl: 'https://pay.cakto.com.br/h4t8mzb_1358012',
   pixelId: '1003548796152535',
+  clarityProjectId: 'zlc7at03cg',
   price: 29.90,
   currency: 'BRL',
   productName: 'Colo de Mãe + 3 Bônus'
