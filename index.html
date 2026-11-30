@@ -159,6 +159,21 @@
 .hero-description,.lacta-cover,.lacta-cover .cover-subtitle,.lacta-cover .cover-bottom,
 .step-number,.step-symbol,.mobile-purchase-info small{color:#405c4e}
 .hero-description strong,.bonus-included{color:#35594b}
+/* Oferta promocional nos três pontos de compra */
+.promo-summary{margin:18px 0 14px;color:#28594a;line-height:1.35}
+.promo-reference{display:flex;align-items:center;justify-content:flex-start;gap:9px 12px;flex-wrap:wrap;font-size:.95rem;color:#79554f;font-weight:650}
+.promo-reference del{text-decoration-thickness:2px}
+.promo-discount{display:inline-block;border-radius:999px;background:#f9e7e9;color:#963751;font-size:.76rem;padding:5px 10px;font-weight:800}
+.promo-current{margin:3px 0 6px;font-size:1.05rem;font-weight:600}
+.promo-current strong{font-size:clamp(1.85rem,4vw,2.55rem);font-weight:800;letter-spacing:-.045em}
+.promo-terms{font-size:.82rem;line-height:1.5;color:#405c4e;font-weight:600;margin:8px 0 12px}
+.offer-card .promo-reference,.final-purchase .promo-reference{justify-content:center}
+.final-purchase{width:100%;min-width:0;text-align:center;padding:16px 14px;background:#fff9f2;border-radius:22px;border:1px solid #dce6dd}
+.final-purchase .promo-summary{margin:0 0 10px}
+.final-purchase .btn{width:100%;max-width:100%;white-space:normal}
+.hero-copy .hero-mini-badges{margin-top:16px}
+@media(max-width:780px){.hero-copy .promo-reference{justify-content:center}.hero-copy .promo-summary{text-align:center}.final-purchase{max-width:420px;margin:auto}}
+@media(max-width:360px){.promo-reference{font-size:.85rem}.promo-terms{font-size:.76rem}}
 </style>
 <link href="css/site.v20261126.css?v=20261126c" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="css/site.v20261126.css?v=20261126c" rel="stylesheet"/></noscript>
@@ -204,8 +219,8 @@
 <h1 id="hero-title">Noites mal dormidas, mil dúvidas… <em>e tudo nas suas costas?</em></h1>
 <p class="hero-description">“Será que meu bebê mamou o suficiente?” “Por que ele não dorme?” “E as vacinas, como vou lembrar?” Se a sua cabeça não para, o <strong>Colo de Mãe reúne orientações, rotina e cuidados em um só lugar</strong> — para você não precisar descobrir tudo sozinha.</p>
 <div class="hero-points"><span>♥ Dúvidas reais sobre sono, amamentação e cuidados</span><span>♥ Rotina e informações mais organizadas no seu dia a dia</span></div>
+<div class="promo-summary"><div class="promo-reference"><span>De <del>R$ 99,90</del></span><span class="promo-discount">70% de desconto</span></div><div class="promo-current">Por <strong>R$ 29,90</strong></div><div class="promo-terms">Pagamento único · Sem mensalidades<br>3 bônus inclusos · Garantia de 7 dias</div></div>
 <a class="btn btn-primary btn-large hero-action" href="#oferta">Quero o Colo de Mãe por R$ 29,90 <span aria-hidden="true">→</span></a>
-<p class="under-cta">Aplicativo + 3 bônus inclusos por <strong>R$ 29,90</strong></p>
 <div class="hero-mini-badges"><span>✦ Acesso digital</span><span>✦ Conteúdos e recursos práticos</span><span>✦ Feito com carinho</span></div>
 </div>
 <div aria-label="Demonstração real do aplicativo Colo de Mãe" class="hero-art">
@@ -296,7 +311,7 @@
 <div class="bonus-note">💝 Os 3 bônus fazem parte do pacote Colo de Mãe por R$ 29,90.</div>
 </div></section>
 <section aria-labelledby="offer-title" class="offer-section section" id="oferta"><div class="container offer-grid"><div class="offer-copy"><p class="eyebrow offer-eyebrow">UMA ESCOLHA CHEIA DE CARINHO</p><h2 id="offer-title">O seu colo começa <em>aqui.</em></h2><p>Um aplicativo para organizar, aprender e guardar memórias — acompanhado de três bônus para deixar essa jornada ainda mais especial.</p><ul class="offer-checks"><li><span>✓</span> Aplicativo Colo de Mãe</li><li><span>✓</span> Bônus Mais Leite Materno</li><li><span>✓</span> Bônus Lacta Lux</li><li><span>✓</span> Bônus Noites Tranquilas</li></ul></div>
-<div class="offer-card"><div class="offer-label">TUDO ISSO POR</div><div class="offer-price"><span class="currency">R$</span><span>29</span><span class="cents">,90</span></div><p class="offer-value-caption">Colo de Mãe + seus 3 bônus</p><a class="btn btn-purchase" data-checkout="" href="https://pay.cakto.com.br/h4t8mzb_1358012" target="_blank" rel="noopener noreferrer">GARANTIR APP + 3 BÔNUS POR R$ 29,90 <span aria-hidden="true">→</span></a><div class="secure-note"><span aria-hidden="true">🔒</span> Pagamento realizado no checkout da Cakto</div><p class="offer-no-pressure">Um cuidado especial para a sua maternidade. ♥</p></div>
+<div class="offer-card"><div class="promo-reference"><span>De <del>R$ 99,90</del></span><span class="promo-discount">70% de desconto</span></div><div class="offer-label">TUDO ISSO POR</div><div class="offer-price"><span class="currency">R$</span><span>29</span><span class="cents">,90</span></div><p class="offer-value-caption">Colo de Mãe + seus 3 bônus</p><div class="promo-terms">Pagamento único · Sem mensalidades<br>3 bônus inclusos · Garantia de 7 dias</div><a class="btn btn-purchase" data-checkout="" href="https://pay.cakto.com.br/h4t8mzb_1358012" target="_blank" rel="noopener noreferrer">GARANTIR APP + 3 BÔNUS POR R$ 29,90 <span aria-hidden="true">→</span></a><div class="secure-note"><span aria-hidden="true">🔒</span> Pagamento realizado no checkout da Cakto</div><p class="offer-no-pressure">Um cuidado especial para a sua maternidade. ♥</p></div>
 </div></section>
 <section aria-labelledby="faq-title" class="faq-section section" id="perguntas"><div class="container faq-wrap"><div class="section-heading text-center"><p class="section-kicker">Ficou alguma dúvida?</p><h2 id="faq-title">A gente te <span class="accent">explica com carinho.</span></h2></div><div class="faq-list">
 <details><summary>O que está incluso nos R$ 29,90?<span class="faq-plus">+</span></summary><p>O aplicativo Colo de Mãe e os três bônus apresentados: Mais Leite Materno, Lacta Lux e Noites Tranquilas.</p></details>
@@ -306,7 +321,7 @@
 <details><summary>Como receberei o aplicativo e os bônus?<span class="faq-plus">+</span></summary><p>O produto é digital. Os detalhes de pagamento e de entrega/acesso devem ser apresentados no checkout oficial.</p></details>
 <details><summary>Tenho mais perguntas sobre a compra. Onde encontro as condições?<span class="faq-plus">+</span></summary><p>As informações sobre meios de pagamento e eventuais condições de garantia ou reembolso devem constar no checkout oficial da oferta.</p></details>
 </div></div></section>
-<section class="final-cta"><div class="container final-cta-inner"><div><p>Seu cantinho de apoio está aqui ♥</p><h2>Para os seus filhos, todo amor do mundo. <em>Para você, um Colo de Mãe.</em></h2></div><a class="btn btn-white" data-checkout="" href="https://pay.cakto.com.br/h4t8mzb_1358012" target="_blank" rel="noopener noreferrer">Quero meu Colo de Mãe por R$ 29,90 <span aria-hidden="true">→</span></a></div></section>
+<section class="final-cta"><div class="container final-cta-inner"><div><p>Seu cantinho de apoio está aqui ♥</p><h2>Para os seus filhos, todo amor do mundo. <em>Para você, um Colo de Mãe.</em></h2></div><div class="final-purchase"><div class="promo-summary"><div class="promo-reference"><span>De <del>R$ 99,90</del></span><span class="promo-discount">70% de desconto</span></div><div class="promo-current">Por <strong>R$ 29,90</strong></div><div class="promo-terms">Pagamento único · Sem mensalidades<br>3 bônus inclusos · Garantia de 7 dias</div></div><a class="btn btn-white" data-checkout="" href="https://pay.cakto.com.br/h4t8mzb_1358012" target="_blank" rel="noopener noreferrer">Quero meu Colo de Mãe por R$ 29,90 <span aria-hidden="true">→</span></a></div></div></section>
 </main>
 <footer class="footer"><div class="container footer-row"><div class="footer-brand"><img decoding="async" loading="lazy" alt="Colo de Mãe" height="78" src="assets/logo.webp?v=20261126b" width="78"/><p>Feito para abraçar cada fase da maternidade.</p></div><div class="footer-links"><a href="privacidade.html">Privacidade e cookies</a><a href="termos.html">Termos de uso</a><button id="cookie-settings" type="button">Preferências de cookies</button></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Colo de Mãe. Todos os direitos reservados.</span><span>Conteúdo informativo. Não substitui acompanhamento profissional.</span></div></footer>
 <aside aria-label="Ver oferta Colo de Mãe por R$ 29,90" class="mobile-purchase-bar" hidden="" id="mobile-purchase-bar">
