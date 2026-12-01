@@ -1,10 +1,10 @@
 /**
  * Colo de Mãe — Meta Pixel and Cakto attribution
  *
- * The landing page owns PageView + ViewContent only.
+ * The landing page owns PageView, ViewContent and separate funnel-click custom events.
  * PageView and ViewContent on page load unless the visitor previously opted out.
  * Cakto owns InitiateCheckout (checkout opened) and Purchase (payment approved).
- * Do not emit Purchase or InitiateCheckout from this page: they would duplicate
+ * CheckoutClick/OfferIntent are NOT checkout starts or sales.\n * Do not emit Purchase or InitiateCheckout from this page: they would duplicate
  * the checkout's native events and harm the funnel data.
  *
  * UTM and sck are carried to Cakto without requiring marketing cookies.
@@ -132,6 +132,29 @@
       currency:'BRL'
     });
   }
+
+  // Funnel events: user intent on this page, not checkout/payment events.
+  // Cakto remains the only source of InitiateCheckout and Purchase.
+  function recordIntent(eventName, clarityEvent, placement){
+    if(consentState!=='rejected' && typeof window.fbq==='function'){
+      window.fbq('trackCustom',eventName,{placement});
+    }
+    if(typeof window.clarity==='function')window.clarity('event',clarityEvent);
+  }
+
+  // Two links open the Cakto checkout in a new tab.
+  document.querySelectorAll('a[data-checkout]').forEach((link,index)=>{
+    link.addEventListener('click',()=>{
+      recordIntent('CheckoutClick','checkout_click',index===0?'offer':'final_cta');
+    });
+  });
+
+  // Other CTAs just navigate to the offer section; count separately.
+  document.querySelectorAll('a[href="#oferta"]').forEach(link=>{
+    link.addEventListener('click',()=>{
+      recordIntent('OfferIntent','offer_intent','landing');
+    });
+  });
 
   if(consentState!=='rejected'){
     startPixel();
