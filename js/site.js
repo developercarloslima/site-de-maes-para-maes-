@@ -42,15 +42,14 @@
   $$('[data-close-modal]').forEach(el=>el.addEventListener('click',closeModal));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
 
-  // CTA móvel discreto após o hero, sem encobrir escolhas de cookies.
+  // CTA móvel discreto após o hero, independente de qualquer aviso de cookies.
   const mobileBar=$('#mobile-purchase-bar');
-  const consentBanner=$('#cookie-banner');
   // Batch scroll/resize UI updates to avoid repeated style invalidations.
   let mobileFrame=0;
   function updateMobileCTA(){
     mobileFrame=0;
     if(!mobileBar)return;
-    const show=window.innerWidth<=580 && window.scrollY>650 && Boolean(consentBanner?.hidden);
+    const show=window.innerWidth<=580 && window.scrollY>650;
     if(mobileBar.hidden===!show)return;
     mobileBar.hidden=!show;
     document.body.classList.toggle('has-mobile-purchase',show);
@@ -60,9 +59,6 @@
   }
   window.addEventListener('scroll',scheduleMobileCTA,{passive:true});
   window.addEventListener('resize',scheduleMobileCTA,{passive:true});
-  $('#cookie-accept')?.addEventListener('click',scheduleMobileCTA);
-  $('#cookie-reject')?.addEventListener('click',scheduleMobileCTA);
-  $('#cookie-settings')?.addEventListener('click',scheduleMobileCTA);
   window.addEventListener('load',scheduleMobileCTA);
 
   $$('a[data-checkout]').forEach(a=>a.addEventListener('click',e=>{
@@ -70,7 +66,7 @@
     if(!link||!/^https:\/\//i.test(link)){
       e.preventDefault();showModal();return;
     }
-    // Refresh consented _fbc/_fbp and UTM parameters before opening Cakto.
+    // Refresh allowed attribution parameters before opening Cakto.
     if(typeof window.coloRefreshCheckoutLinks==='function')window.coloRefreshCheckoutLinks();
   }));
 })();
