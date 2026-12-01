@@ -142,10 +142,10 @@
     if(typeof window.clarity==='function')window.clarity('event',clarityEvent);
   }
 
-  // Two links open the Cakto checkout in a new tab.
+  // Checkout links retain existing attribution and report their actual placement.
   document.querySelectorAll('a[data-checkout]').forEach((link,index)=>{
     link.addEventListener('click',()=>{
-      recordIntent('CheckoutClick','checkout_click',index===0?'offer':'final_cta');
+      recordIntent('CheckoutClick','checkout_click',link.dataset.checkoutPlacement || (index===0?'offer':'final_cta'));
     });
   });
 
