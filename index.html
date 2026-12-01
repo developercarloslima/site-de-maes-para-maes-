@@ -2,7 +2,7 @@
 
 <html lang="pt-BR">
 <head>
-<!-- Microsoft Clarity: official head snippet + consent mode v2 (no duplicate loader). -->
+<!-- Microsoft Clarity: installed once in head, no consent banner; limited cookieless mode by default. -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -11,30 +11,17 @@
     })(window, document, "clarity", "script", "zlc7at03cg");
 </script>
 <script type="text/javascript">
-/* Clarity Consent Mode V2: default denied; honor existing opt-in. */
+/* Clarity head tag always loads. No new consent is inferred:
+ * previously granted explicit Clarity consent is honored.
+ * Otherwise use Microsoft's limited cookieless mode.
+ */
 (function () {
-    var marketingKey = "colo-de-mae-marketing-consent-v1";
-    var clarityKey = "colo-de-mae-clarity-consent-v1";
     function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-    function set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
-    function apply(granted) {
-        window.clarity("consentv2", {
-            ad_Storage: "denied",
-            analytics_Storage: granted ? "granted" : "denied"
-        });
-    }
-    apply(get(marketingKey) === "accepted" && get(clarityKey) === "accepted");
-    document.addEventListener("DOMContentLoaded", function () {
-        var banner = document.getElementById("cookie-banner");
-        if (get(marketingKey) === "accepted" && get(clarityKey) === null && banner) banner.hidden = false;
-        document.getElementById("cookie-accept")?.addEventListener("click", function () {
-            set(clarityKey, "accepted");
-            apply(true);
-        });
-        document.getElementById("cookie-reject")?.addEventListener("click", function () {
-            set(clarityKey, "rejected");
-            apply(false);
-        });
+    var granted = get("colo-de-mae-marketing-consent-v1") === "accepted"
+        && get("colo-de-mae-clarity-consent-v1") === "accepted";
+    window.clarity("consentv2", {
+        ad_Storage: "denied",
+        analytics_Storage: granted ? "granted" : "denied"
     });
 })();
 </script>
@@ -357,12 +344,11 @@
 </div></div></section>
 <section class="final-cta"><div class="container final-cta-inner"><div><p>Seu cantinho de apoio está aqui ♥</p><h2>Para os seus filhos, todo amor do mundo. <em>Para você, um Colo de Mãe.</em></h2></div><div class="final-purchase"><div class="promo-summary"><div class="promo-reference"><span>De <del>R$ 99,90</del></span><span class="promo-discount">70% de desconto</span></div><div class="promo-current">Por <strong>R$ 29,90</strong></div><div class="promo-terms">Pagamento único · Sem mensalidades<br>3 bônus inclusos · Garantia de 7 dias</div></div><a class="btn btn-white" data-checkout="" href="https://pay.cakto.com.br/h4t8mzb_1358012" target="_blank" rel="noopener noreferrer">Quero meu Colo de Mãe por R$ 29,90 <span aria-hidden="true">→</span></a></div></div></section>
 </main>
-<footer class="footer"><div class="container footer-row"><div class="footer-brand"><img decoding="async" loading="lazy" alt="Colo de Mãe" height="78" src="assets/logo.webp?v=20261126b" width="78"/><p>Feito para abraçar cada fase da maternidade.</p></div><div class="footer-links"><a href="privacidade.html">Privacidade e cookies</a><a href="termos.html">Termos de uso</a><button id="cookie-settings" type="button">Preferências de cookies</button></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Colo de Mãe. Todos os direitos reservados.</span><span>Conteúdo informativo. Não substitui acompanhamento profissional.</span></div></footer>
+<footer class="footer"><div class="container footer-row"><div class="footer-brand"><img decoding="async" loading="lazy" alt="Colo de Mãe" height="78" src="assets/logo.webp?v=20261126b" width="78"/><p>Feito para abraçar cada fase da maternidade.</p></div><div class="footer-links"><a href="privacidade.html">Privacidade e cookies</a><a href="termos.html">Termos de uso</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Colo de Mãe. Todos os direitos reservados.</span><span>Conteúdo informativo. Não substitui acompanhamento profissional.</span></div></footer>
 <aside aria-label="Ver oferta Colo de Mãe por R$ 29,90" class="mobile-purchase-bar" hidden="" id="mobile-purchase-bar">
 <div class="mobile-purchase-info"><small>App + 3 bônus</small><strong>R$ 29,90</strong></div>
 <a class="mobile-purchase-button" href="#oferta">Quero meu acesso <span aria-hidden="true">→</span></a>
 </aside>
-<div aria-label="Preferências de cookies" class="cookie-bar" hidden="" id="cookie-banner" role="region"><div class="cookie-text"><strong>Respeitamos sua privacidade. ♥</strong><p>Na primeira visita, o Pixel da Meta pode registrar PageView e ViewContent antes da sua escolha. A tag do Microsoft Clarity carrega com consentimento analítico negado por padrão e pode realizar medições limitadas sem cookies. Ao aceitar os opcionais, você autoriza os recursos de análise de sessões e os identificadores de campanha no checkout. Ao recusar, o Clarity permanece no modo sem consentimento e o Pixel não dispara nas visitas seguintes neste navegador.</p><a href="privacidade.html">Saiba mais</a></div><div class="cookie-actions"><button class="btn btn-outline btn-cookie" id="cookie-reject" type="button">Recusar opcionais</button><button class="btn btn-primary btn-cookie" id="cookie-accept" type="button">Aceitar opcionais</button></div></div>
 <div aria-labelledby="modal-title" aria-modal="true" class="modal" hidden="" id="checkout-modal" role="dialog"><div class="modal-backdrop" data-close-modal=""></div><div class="modal-panel"><button aria-label="Fechar" class="modal-close" data-close-modal="" type="button">×</button><div class="modal-icon">♥</div><h2 id="modal-title">Falta só conectar o pagamento</h2><p>O pagamento está temporariamente indisponível. Você pode tentar novamente ou consultar os canais oficiais do Colo de Mãe.</p><button class="btn btn-primary" data-close-modal="" type="button">Entendi</button></div></div>
 <noscript><div class="noscript-warning">Este site funciona melhor com JavaScript ativado. Os botões iniciais levam à oferta; os dois botões de compra finais levam à Cakto.</div></noscript>
 </body>
