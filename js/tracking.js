@@ -2,13 +2,13 @@
  * Colo de Mãe — Meta Pixel and Cakto attribution
  *
  * The landing page owns PageView + ViewContent only.
- * PageView and ViewContent on page load unless previously opted out.
+ * PageView and ViewContent on page load unless the visitor previously opted out.
  * Cakto owns InitiateCheckout (checkout opened) and Purchase (payment approved).
  * Do not emit Purchase or InitiateCheckout from this page: they would duplicate
  * the checkout's native events and harm the funnel data.
  *
  * UTM and sck are carried to Cakto without requiring marketing cookies.
- * Only after consent, real fbclid, existing _fbp and valid fbc may be forwarded.
+ * Forward Meta identifiers only for browsers with a previously recorded opt-in.
  * Whether Cakto uses these optional query parameters is not yet verified.
  * No Meta access tokens or personal customer data are stored in this script.
  */
@@ -16,15 +16,13 @@
   'use strict';
   const config=window.COLO_CONFIG||{};
   const consentKey='colo-de-mae-marketing-consent-v1';
-  const banner=document.getElementById('cookie-banner');
   const urlParams=new URLSearchParams(window.location.search);
   const clickObservedAt=Date.now();
   let started=false;
   let contentTracked=false;
 
   const getConsent=()=>{try{return localStorage.getItem(consentKey)}catch{return null}};
-  let consentState=getConsent();
-  const setConsent=value=>{consentState=value;try{localStorage.setItem(consentKey,value)}catch{/* Memory-only choice */}};
+  const consentState=getConsent();
   const getCookie=name=>{
     try{
       const entry=document.cookie.split('; ').find(item=>item.startsWith(name+'='));
@@ -103,8 +101,8 @@
   window.coloRefreshCheckoutLinks=decorateCheckoutLinks;
   decorateCheckoutLinks();
 
-  // PageView counts on page load unless the visitor previously declined
-  // Meta tracking. A first-visit choice can be made after the initial event.
+  // PageView counts on page load unless the visitor previously declined.
+  // There is no cookie banner; existing opt-outs remain respected.
   function startPixel(){
     if(started||consentState==='rejected')return;
     started=true;
@@ -135,29 +133,8 @@
     });
   }
 
-  function accept(){
-    setConsent('accepted');
-    if(banner)banner.hidden=true;
-    if(started&&window.fbq)window.fbq('consent','grant');
-    startPixel();
-    trackOfferOnce();
-    decorateCheckoutLinks();
-  }
-  function reject(){
-    setConsent('rejected');
-    if(banner)banner.hidden=true;
-    if(started&&window.fbq)window.fbq('consent','revoke');
-    decorateCheckoutLinks();
-  }
-  document.getElementById('cookie-accept')?.addEventListener('click',accept);
-  document.getElementById('cookie-reject')?.addEventListener('click',reject);
-  document.getElementById('cookie-settings')?.addEventListener('click',()=>{
-    if(banner)banner.hidden=false;
-    banner?.scrollIntoView({block:'nearest',behavior:'smooth'});
-  });
   if(consentState!=='rejected'){
     startPixel();
     trackOfferOnce();
   }
-  if(consentState===null&&banner)banner.hidden=false;
 })();
