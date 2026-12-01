@@ -2,6 +2,42 @@
 
 <html lang="pt-BR">
 <head>
+<!-- Microsoft Clarity: official head snippet + consent mode v2 (no duplicate loader). -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zlc7at03cg");
+</script>
+<script type="text/javascript">
+/* Clarity Consent Mode V2: default denied; honor existing opt-in. */
+(function () {
+    var marketingKey = "colo-de-mae-marketing-consent-v1";
+    var clarityKey = "colo-de-mae-clarity-consent-v1";
+    function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+    function apply(granted) {
+        window.clarity("consentv2", {
+            ad_Storage: "denied",
+            analytics_Storage: granted ? "granted" : "denied"
+        });
+    }
+    apply(get(marketingKey) === "accepted" && get(clarityKey) === "accepted");
+    document.addEventListener("DOMContentLoaded", function () {
+        var banner = document.getElementById("cookie-banner");
+        if (get(marketingKey) === "accepted" && get(clarityKey) === null && banner) banner.hidden = false;
+        document.getElementById("cookie-accept")?.addEventListener("click", function () {
+            set(clarityKey, "accepted");
+            apply(true);
+        });
+        document.getElementById("cookie-reject")?.addEventListener("click", function () {
+            set(clarityKey, "rejected");
+            apply(false);
+        });
+    });
+})();
+</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#f8f7ef" name="theme-color"/>
@@ -180,8 +216,6 @@
 <script defer="" src="js/config.js?v=20261128c"></script>
 <script defer="" src="js/site.js?v=20261127c"></script>
 <script defer="" src="js/tracking.js?v=20261129a"></script>
-<!-- Microsoft Clarity: loaded only after explicit optional cookie acceptance. -->
-<script defer="" src="js/clarity.js?v=20261129a"></script>
 <!-- Independent, cookie-free Vercel Web Analytics. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -328,7 +362,7 @@
 <div class="mobile-purchase-info"><small>App + 3 bônus</small><strong>R$ 29,90</strong></div>
 <a class="mobile-purchase-button" href="#oferta">Quero meu acesso <span aria-hidden="true">→</span></a>
 </aside>
-<div aria-label="Preferências de cookies" class="cookie-bar" hidden="" id="cookie-banner" role="region"><div class="cookie-text"><strong>Respeitamos sua privacidade. ♥</strong><p>Na primeira visita, o Pixel da Meta pode registrar PageView e ViewContent antes da sua escolha. Ao aceitar os cookies opcionais, você também autoriza o Microsoft Clarity a analisar cliques, rolagem e gravações da navegação nesta página, além dos identificadores de campanha no checkout. O Clarity só inicia após sua autorização. Recusar impede o Clarity e novos disparos do Pixel em visitas futuras neste navegador.</p><a href="privacidade.html">Saiba mais</a></div><div class="cookie-actions"><button class="btn btn-outline btn-cookie" id="cookie-reject" type="button">Recusar opcionais</button><button class="btn btn-primary btn-cookie" id="cookie-accept" type="button">Aceitar opcionais</button></div></div>
+<div aria-label="Preferências de cookies" class="cookie-bar" hidden="" id="cookie-banner" role="region"><div class="cookie-text"><strong>Respeitamos sua privacidade. ♥</strong><p>Na primeira visita, o Pixel da Meta pode registrar PageView e ViewContent antes da sua escolha. A tag do Microsoft Clarity carrega com consentimento analítico negado por padrão e pode realizar medições limitadas sem cookies. Ao aceitar os opcionais, você autoriza os recursos de análise de sessões e os identificadores de campanha no checkout. Ao recusar, o Clarity permanece no modo sem consentimento e o Pixel não dispara nas visitas seguintes neste navegador.</p><a href="privacidade.html">Saiba mais</a></div><div class="cookie-actions"><button class="btn btn-outline btn-cookie" id="cookie-reject" type="button">Recusar opcionais</button><button class="btn btn-primary btn-cookie" id="cookie-accept" type="button">Aceitar opcionais</button></div></div>
 <div aria-labelledby="modal-title" aria-modal="true" class="modal" hidden="" id="checkout-modal" role="dialog"><div class="modal-backdrop" data-close-modal=""></div><div class="modal-panel"><button aria-label="Fechar" class="modal-close" data-close-modal="" type="button">×</button><div class="modal-icon">♥</div><h2 id="modal-title">Falta só conectar o pagamento</h2><p>O pagamento está temporariamente indisponível. Você pode tentar novamente ou consultar os canais oficiais do Colo de Mãe.</p><button class="btn btn-primary" data-close-modal="" type="button">Entendi</button></div></div>
 <noscript><div class="noscript-warning">Este site funciona melhor com JavaScript ativado. Os botões iniciais levam à oferta; os dois botões de compra finais levam à Cakto.</div></noscript>
 </body>
