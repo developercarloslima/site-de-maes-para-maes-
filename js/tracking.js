@@ -2,7 +2,7 @@
  * Colo de Mãe — Meta Pixel and Cakto attribution
  *
  * The landing page owns PageView, ViewContent and separate funnel-click custom events.
- * PageView and ViewContent on page load unless the visitor previously opted out.
+ * PageView and ViewContent use matching browser/server event IDs after optional marketing consent.
  * Cakto owns InitiateCheckout (checkout opened) and Purchase (payment approved).
  * CheckoutClick/OfferIntent are NOT checkout starts or sales.\n * Do not emit Purchase or InitiateCheckout from this page: they would duplicate
  * the checkout's native events and harm the funnel data.
@@ -22,7 +22,16 @@
   let contentTracked=false;
 
   const getConsent=()=>{try{return localStorage.getItem(consentKey)}catch{return null}};
-  const consentState=getConsent();
+  let consentState=getConsent();
+  let capiSent=false;
+  const pageId=typeof window.crypto?.randomUUID==='function'?window.crypto.randomUUID():null;
+  const eventId=name=>pageId?{eventID:pageId+'-'+name}:{};
+  function syncConsentCookie(){
+    document.cookie=consentState==='accepted'
+      ?'colo_marketing_consent=accepted; Path=/; Max-Age=15552000; SameSite=Strict; Secure'
+      :'colo_marketing_consent=; Path=/; Max-Age=0; SameSite=Strict; Secure';
+  }
+  syncConsentCookie();
   const getCookie=name=>{
     try{
       const entry=document.cookie.split('; ').find(item=>item.startsWith(name+'='));
@@ -101,10 +110,9 @@
   window.coloRefreshCheckoutLinks=decorateCheckoutLinks;
   decorateCheckoutLinks();
 
-  // PageView counts on page load unless the visitor previously declined.
-  // There is no cookie banner; existing opt-outs remain respected.
+  // Marketing measurement requires explicit permission, never a purchase prerequisite.
   function startPixel(){
-    if(started||consentState==='rejected')return;
+    if(started||consentState!=='accepted')return;
     started=true;
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -115,28 +123,42 @@
     s.parentNode.insertBefore(t,s)}(window,document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init',config.pixelId||'1003548796152535');
-    window.fbq('track','PageView');
+    window.fbq('consent','grant');
+    window.fbq('track','PageView',{},eventId('PageView'));
   }
 
   // ViewContent follows PageView's page-load flow, once per load.
   // Respect any stored rejection of Meta tracking.
   function trackOfferOnce(){
-    if(contentTracked||consentState==='rejected')return;
+    if(contentTracked||consentState!=='accepted')return;
     startPixel();
     if(!window.fbq)return;
     contentTracked=true;
     window.fbq('track','ViewContent',{
-      content_name:config.productName||'Colo de Mãe + 3 Bônus',
+      content_name:'Colo de Mãe',
       content_type:'product',
       value:Number(config.price||29.90),
       currency:'BRL'
-    });
+    },eventId('ViewContent'));
+    sendServerEvents();
+  }
+
+  function sendServerEvents(){
+    if(capiSent||!pageId||consentState!=='accepted')return;
+    capiSent=true;
+    const ids=metaIdentifiers();
+    // Only the two page events are sent; no personal form or health data.
+    fetch('/api/meta-events',{
+      method:'POST',credentials:'same-origin',keepalive:true,
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({pageId,consent:'accepted',fbp:ids.fbp,fbc:ids.fbc})
+    }).catch(()=>{});
   }
 
   // Funnel events: user intent on this page, not checkout/payment events.
   // Cakto remains the only source of InitiateCheckout and Purchase.
   function recordIntent(eventName, clarityEvent, placement){
-    if(consentState!=='rejected' && typeof window.fbq==='function'){
+    if(consentState==='accepted' && typeof window.fbq==='function'){
       window.fbq('trackCustom',eventName,{placement});
     }
     if(typeof window.clarity==='function')window.clarity('event',clarityEvent);
@@ -156,8 +178,31 @@
     });
   });
 
-  if(consentState!=='rejected'){
-    startPixel();
-    trackOfferOnce();
+  function renderPreference(){
+    const panel=document.getElementById('marketing-preferences');
+    if(!panel)return;
+    const status=panel.querySelector('[data-marketing-status]');
+    if(status)status.textContent=consentState==='accepted'?'Medição publicitária permitida.':consentState==='rejected'?'Medição publicitária desativada.':'Medição publicitária desativada até sua autorização.';
+    panel.querySelectorAll('[data-marketing-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.marketingChoice===consentState)));
   }
+  function changePreference(value){
+    if(value!=='accepted'&&value!=='rejected')return;
+    consentState=value;
+    try{localStorage.setItem(consentKey,value)}catch{}
+    syncConsentCookie();
+    if(value==='accepted'){
+      if(started&&typeof window.fbq==='function')window.fbq('consent','grant');
+      startPixel();trackOfferOnce();
+    }else{
+      if(typeof window.fbq==='function')window.fbq('consent','revoke');
+      for(const name of ['_fbp','_fbc']){
+        document.cookie=name+'=; Path=/; Max-Age=0; Secure; SameSite=Lax';
+        document.cookie=name+'=; Domain=.metodokl.com.br; Path=/; Max-Age=0; Secure; SameSite=Lax';
+      }
+    }
+    decorateCheckoutLinks();renderPreference();
+  }
+  document.querySelectorAll('[data-marketing-choice]').forEach(button=>button.addEventListener('click',()=>changePreference(button.dataset.marketingChoice)));
+  renderPreference();
+  if(consentState==='accepted'){startPixel();trackOfferOnce();}
 })();
