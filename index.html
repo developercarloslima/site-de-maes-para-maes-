@@ -200,15 +200,13 @@
 </style>
 <link href="css/site.v20261126.css?v=20261126c" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="css/site.v20261126.css?v=20261126c" rel="stylesheet"/></noscript>
-<script defer="" src="js/config.js?v=20261128c"></script>
+<script defer="" src="js/config.js?v=20261201capi1"></script>
 <script defer="" src="js/site.js?v=20261201a"></script>
-<script defer="" src="js/tracking.js?v=20261201cro"></script>
+<script defer="" src="js/tracking.js?v=20261201capi1"></script>
 <!-- Independent, cookie-free Vercel Web Analytics. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<!-- Meta Pixel: PageView e ViewContent na primeira visita, exceto apos recusa anterior.
-       InitiateCheckout/Purchase continuam na Cakto.
-       ID: 1003548796152535. -->
+<!-- Meta Pixel + CAPI: PageView e ViewContent após autorização opcional, com event IDs compartilhados. InitiateCheckout/Purchase ficam na Cakto. ID: 1003548796152535. -->
 <!-- Meta Pixel Code: fallback para navegadores sem JavaScript -->
 <!-- Meta noscript beacon intentionally disabled: marketing requires consent. -->
 <!-- End Meta Pixel Code -->
@@ -278,6 +276,18 @@
 @media(max-width:850px){.empathy .empathy-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .hero-copy h1{font-size:clamp(2.45rem,6vw,3.7rem)}}
 @media(max-width:580px){.empathy .empathy-story-grid{grid-template-columns:1fr;gap:12px}.empathy-story-grid .empathy-story-card{padding:18px;gap:7px}.empathy-story-card h3{font-size:1.16rem}.hero .hero-copy h1{font-size:clamp(2rem,8.1vw,2.8rem)}.hero .hero-copy .hero-points{font-size:.74rem}.hero .hero-copy .hero-description{font-size:.94rem}}
 </style>
+<style id="marketing-pref-css">
+.marketing-preferences{background:#faf8f2;border-bottom:1px solid #e7e5dd;padding:12px 0;color:#405c4e;scroll-margin-top:90px}
+.marketing-preferences-inner{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.marketing-preferences strong{font-size:.85rem}
+.marketing-preferences p{font-size:.78rem;line-height:1.5;margin:3px 0}
+.marketing-preferences a{text-decoration:underline}
+.marketing-preferences [data-marketing-status]{font-size:.72rem}
+.marketing-choice{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.marketing-choice button{font:inherit;font-size:.8rem;border:1px solid #78917c;background:white;color:#30584c;border-radius:8px;padding:9px 13px;cursor:pointer}
+.marketing-choice button[aria-pressed="true"]{background:#30584c;color:white}
+@media(max-width:580px){.marketing-preferences-inner{align-items:flex-start;flex-direction:column;gap:7px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -322,6 +332,8 @@
 <div aria-hidden="true" class="hero-wave"><svg preserveaspectratio="none" viewbox="0 0 1440 90"><path d="M0 41C240 96 456 1 713 43C954 83 1145 3 1440 55V90H0Z" fill="#fff"></path></svg></div>
 </section>
 <section class="cro-trust" aria-label="Informações de compra"><div class="container cro-trust-grid"><div><strong>Pagamento único</strong><span>Sem mensalidade</span></div><div><strong>5 bônus inclusos</strong><span>Sem custo extra</span></div><div><strong>7 dias de garantia</strong><span>Condições no checkout</span></div></div></section>
+<section id="marketing-preferences" class="marketing-preferences" aria-label="Preferências de privacidade"><div class="container marketing-preferences-inner"><div><strong>Privacidade e publicidade</strong><p>Se desejar, permita a medição de anúncios pela Meta no navegador e no servidor. Você pode navegar e comprar sem permitir. <a href="privacidade.html">Saiba mais</a>.</p><p data-marketing-status role="status">Medição publicitária desativada até sua autorização.</p></div><div class="marketing-choice"><button type="button" data-marketing-choice="accepted" aria-pressed="false">Permitir</button><button type="button" data-marketing-choice="rejected" aria-pressed="false">Não permitir</button></div></div></section>
+
 <section aria-labelledby="empathy-title" class="empathy section" id="beneficios">
 <div class="container narrow text-center">
 <p class="section-kicker">A maternidade como ela é</p>
@@ -418,7 +430,7 @@
 </div></div></section>
 <section class="final-cta"><div class="container final-cta-inner"><div><p>Seu cantinho de apoio está aqui ♥</p><h2>Para cada nova fase, um pouco mais de orientação. <em>Para você, um Colo de Mãe.</em></h2></div><div class="final-purchase"><div class="promo-summary"><div class="promo-reference"><span>De <del>R$ 99,90</del></span><span class="promo-discount">70% de desconto</span></div><div class="promo-current">Por apenas <strong>R$ 29,90</strong></div><p class="cro-savings">Economize R$ 70,00 • App + 5 bônus inclusos</p><div class="promo-terms">Pagamento único · Sem mensalidades<br>5 bônus inclusos · Garantia de 7 dias</div></div><a class="btn btn-white" data-checkout="" data-checkout-placement="final_cta" href="https://pay.cakto.com.br/h4t8mzb_1358012" target="_blank" rel="noopener noreferrer">Quero meu Colo de Mãe por R$ 29,90 <span aria-hidden="true">→</span></a></div></div></section>
 </main>
-<footer class="footer"><div class="container footer-row"><div class="footer-brand"><img decoding="async" loading="lazy" alt="Colo de Mãe" height="78" src="assets/logo.webp?v=20261126b" width="78"/><p>Feito para abraçar cada fase da maternidade.</p></div><div class="footer-links"><a href="privacidade.html">Privacidade e cookies</a><a href="termos.html">Termos de uso</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Colo de Mãe. Todos os direitos reservados.</span><span>Conteúdo informativo. Não substitui acompanhamento profissional.</span></div></footer>
+<footer class="footer"><div class="container footer-row"><div class="footer-brand"><img decoding="async" loading="lazy" alt="Colo de Mãe" height="78" src="assets/logo.webp?v=20261126b" width="78"/><p>Feito para abraçar cada fase da maternidade.</p></div><div class="footer-links"><a href="privacidade.html">Privacidade e cookies</a><a href="#marketing-preferences">Preferências de publicidade</a><a href="termos.html">Termos de uso</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Colo de Mãe. Todos os direitos reservados.</span><span>Conteúdo informativo. Não substitui acompanhamento profissional.</span></div></footer>
 <aside aria-label="Ver oferta Colo de Mãe por R$ 29,90" class="mobile-purchase-bar" hidden="" id="mobile-purchase-bar">
 <div class="mobile-purchase-info"><small>App + 5 bônus</small><strong>R$ 29,90</strong></div>
 <a class="mobile-purchase-button" data-checkout="" data-checkout-placement="sticky_mobile" href="https://pay.cakto.com.br/h4t8mzb_1358012" target="_blank" rel="noopener noreferrer">Comprar agora <span aria-hidden="true">→</span></a>
